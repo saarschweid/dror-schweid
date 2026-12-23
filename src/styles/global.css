@@ -275,7 +275,7 @@ html[dir='rtl'] .field select { background-position: 12px 55%, 7px 55%; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
 .consent { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.9rem; color: var(--slate); }
 .consent input { margin-top: 0.35rem; accent-color: var(--gold-deep); width: 1.05rem; height: 1.05rem; flex: none; }
-.hp { position: absolute !important; left: -9999px !important; }
+.hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); opacity: 0; pointer-events: none; }
 .form-status { min-height: 1.5em; font-size: 0.975rem; }
 .form-status.ok { color: #2f6b3a; }
 .form-status.err { color: #9b2d20; }
