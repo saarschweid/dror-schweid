@@ -7,14 +7,17 @@ The website of Dror Schweid, conductor, pianist and singer, in English and Hebre
 
 ## Editing the site (for Dror)
 
-1. Go to **https://app.pagescms.org** and sign in with GitHub.
-2. Open the `dror-schweid` repository.
+1. Go to **https://app.pagescms.org** and sign in with the email address the invitation was sent to.
+2. Open the `dror-schweid` project.
 3. Choose what to edit from the menu: Site settings, Biography, Schedule, Videos, Projects or Photo gallery.
 4. Press **Save**. The live site updates in about a minute.
 
 Every field has an English and a Hebrew version. If a Hebrew field is left empty, the English text is shown.
 
-Dror needs a free GitHub account that has been added as a collaborator on this repository.
+### One-time setup (repo owner)
+
+1. Sign in at https://app.pagescms.org with GitHub, and install the Pages CMS GitHub App on the `dror-schweid` repository when prompted.
+2. Open the project, go to **Collaborators → Invite collaborator**, and enter Dror's email address. He doesn't need a GitHub account.
 
 ## Turning on the contact form
 

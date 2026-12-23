@@ -1,12 +1,19 @@
 # Admin panel configuration for Pages CMS (https://pagescms.org): free, no server.
-# Dror signs in at https://app.pagescms.org with GitHub, picks this repository,
-# and edits the content below in simple forms. Each save is a commit, and the
-# site rebuilds itself on GitHub Pages within about a minute.
+# The repo owner signs in at https://app.pagescms.org with GitHub and invites Dror
+# by email (Collaborators > Invite). Dror then edits the content below in simple
+# forms. Each save is a commit, and the site rebuilds on GitHub Pages in about a minute.
 
 media:
-  input: src/assets/photos
-  output: src/assets/photos
-  extensions: [jpg, jpeg, png, webp]
+  - name: photos
+    label: Photos
+    input: src/assets/photos
+    output: src/assets/photos
+    extensions: [jpg, jpeg, png, webp]
+  - name: files
+    label: Files (CV)
+    input: public/files
+    output: /files
+    extensions: [pdf]
 
 content:
   - name: settings
@@ -29,7 +36,7 @@ content:
       - { name: portrait_image, label: Portrait photo, type: image }
       - { name: email, label: Email (receives messages), type: string }
       - { name: web3forms_access_key, label: Contact form key (Web3Forms), type: string, description: "From web3forms.com. Leave empty to open the visitor's email app instead." }
-      - { name: cv_file, label: CV file (PDF in the public folder), type: file, options: { input: public/files, output: files } }
+      - { name: cv_file, label: CV file (PDF in the public folder), type: file, options: { media: files, extensions: [pdf] } }
       - { name: youtube, label: YouTube channel URL, type: string }
       - { name: instagram, label: Instagram URL, type: string }
       - { name: facebook, label: Facebook URL, type: string }
