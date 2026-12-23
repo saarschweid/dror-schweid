@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import Gallery from '../../components/Gallery.astro';
+import { t, pick, type Lang } from '../../i18n';
+import { settings, videos, youtubeId } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const s = t[lang];
+const name = pick(settings, 'name', lang);
+const desc = lang === 'he'
+  ? `סרטוני הופעות ותמונות של ${name}, מנצח, פסנתרן וזמר.`
+  : `Performance videos and photos of ${name}, conductor, pianist and singer.`;
+const cats = { conducting: s.roles.conductor, piano: s.roles.piano, voice: s.roles.voice } as const;
+const videoLd = videos.map((v) => ({
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: v.title_en, description: v.details_en || v.title_en,
+  embedUrl: `https://www.youtube.com/embed/${youtubeId(v.youtube)}`,
+  thumbnailUrl: `https://i.ytimg.com/vi/${youtubeId(v.youtube)}/hqdefault.jpg`,
+}));
+---
+<Base lang={lang} slug="media" title={s.nav.media} description={desc} jsonLd={videoLd}>
+  <header class="page-head dark">
+    <div class="wrap">
+      <p class="eyebrow">{name}</p>
+      <h1>{s.nav.media}</h1>
+    </div>
+  </header>
+
+  <section class="section dark ink-2" id="videos" aria-labelledby="videos-title">
+    <div class="wrap">
+      <h2 id="videos-title">{s.videos}</h2>
+      <hr class="rule" />
+      {videos.length === 0 ? <p class="empty">{s.noVideos}</p> : (
+        <div class="video-grid">
+          {videos.map((v) => (
+            <article class="video-card">
+              <VideoEmbed youtube={v.youtube} title={pick(v, 'title', lang)} lang={lang} />
+              {v.category && <span class="tag" style="margin-top:1rem">{cats[v.category]}</span>}
+              <h3>{pick(v, 'title', lang)}</h3>
+              {pick(v, 'details', lang) && <p class="muted">{pick(v, 'details', lang)}</p>}
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="photos" aria-labelledby="photos-title">
+    <div class="wrap">
+      <h2 id="photos-title">{s.photos}</h2>
+      <hr class="rule" />
+      <Gallery lang={lang} />
+    </div>
+  </section>
+</Base>

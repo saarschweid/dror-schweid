@@ -1,0 +1,169 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/frank-ruhl-libre';
+import '@fontsource-variable/heebo';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { t, url, pick, type Lang } from '../i18n';
+import { settings, photo } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  slug: string; // '' for home
+  title?: string; // page title; omitted on home
+  description: string;
+  image?: string; // photo file name for social cards
+  transparentHeader?: boolean;
+  jsonLd?: Record<string, any>[];
+}
+const { lang, slug, title, description, image, transparentHeader = false, jsonLd = [] } = Astro.props;
+const s = t[lang];
+const name = pick(settings, 'name', lang);
+const fullTitle = title ? `${title} | ${name}` : `${name} | ${pick(settings, 'roles', lang)}`;
+const canonical = new URL(url(lang, slug), Astro.site).href;
+const alternates = {
+  en: new URL(url('en', slug), Astro.site).href,
+  he: new URL(url('he', slug), Astro.site).href,
+};
+const ogImg = photo(image || settings.hero_image);
+const og = ogImg ? await getImage({ src: ogImg, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
+const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
+const otherLang: Lang = lang === 'en' ? 'he' : 'en';
+const nav = (['biography', 'media', 'schedule', 'projects', 'contact'] as const).map((k) => ({
+  key: k, label: s.nav[k], href: url(lang, k),
+}));
+const current = slug.split('/')[0];
+const year = new Date().getFullYear();
+const socials = [
+  ['YouTube', settings.youtube], ['Instagram', settings.instagram], ['Facebook', settings.facebook],
+  ['SoundCloud', settings.soundcloud], ['Spotify', settings.spotify],
+].filter(([, href]) => href);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL(url('en'), Astro.site).href + '#person',
+  name: settings.name_en,
+  alternateName: settings.name_he,
+  url: new URL(url('en'), Astro.site).href,
+  jobTitle: ['Conductor', 'Pianist', 'Singer'],
+  description: settings.highlight_title_en + ', ' + settings.highlight_text_en,
+  award: `${settings.highlight_title_en}, ${settings.highlight_text_en}`,
+  image: ogUrl,
+  nationality: { '@type': 'Country', name: 'Israel' },
+  sameAs: socials.map(([, h]) => h),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: settings.name_en,
+  url: new URL(url('en'), Astro.site).href,
+  inLanguage: ['en', 'he'],
+};
+const ld = [person, website, ...jsonLd];
+---
+<!doctype html>
+<html lang={lang} dir={s.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="he" href={alternates.he} />
+    <link rel="alternate" hreflang="x-default" href={alternates.en} />
+    <meta name="theme-color" content="#141414" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+    <meta property="og:type" content={slug ? 'website' : 'profile'} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'he' ? 'en_GB' : 'he_IL'} />
+    {ogUrl && <meta property="og:image" content={ogUrl} />}
+    {ogUrl && <meta property="og:image:width" content="1200" />}
+    {ogUrl && <meta property="og:image:height" content="630" />}
+    {ogUrl && <meta property="og:image:alt" content={name} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  </head>
+  <body class={transparentHeader ? 'has-hero' : ''}>
+    <a class="skip" href="#main">{s.skip}</a>
+    <header class="site-header" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href={url(lang)} aria-label={name}>
+          <span class="brand-mark" aria-hidden="true">DS</span>
+          <span class="brand-name">{name}</span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="sr-only">{s.menu}</span>
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label={s.menu}>
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+            <li class="lang-switch">
+              <a href={url(otherLang, slug)} lang={otherLang} hreflang={otherLang} aria-label={s.switchLangLabel}>{s.switchLang}</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-name">{name}</p>
+          <p class="footer-roles">{pick(settings, 'roles', lang)}</p>
+        </div>
+        {socials.length > 0 && (
+          <ul class="socials">
+            {socials.map(([label, href]) => <li><a href={href} rel="me noopener" target="_blank">{label}</a></li>)}
+          </ul>
+        )}
+        <ul class="footer-links">
+          <li><a href={url(lang, 'contact')}>{s.nav.contact}</a></li>
+          <li><a href={url(lang, 'privacy')}>{s.footer.privacy}</a></li>
+          <li><a href={url(lang, 'accessibility')}>{s.footer.accessibility}</a></li>
+        </ul>
+        <p class="copyright">© {year} {name}. {s.footer.rights}</p>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector('[data-header]');
+      const toggle = document.querySelector('[data-menu-toggle]');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        document.body.classList.toggle('menu-open', !open);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+          toggle?.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+          (toggle as HTMLElement)?.focus();
+        }
+      });
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      // Gentle fade-in for sections (respects reduced motion via CSS)
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventList from '../../components/EventList.astro';
+import { t, url, pick, type Lang } from '../../i18n';
+import { settings, upcoming, past } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const s = t[lang];
+const name = pick(settings, 'name', lang);
+const desc = lang === 'he'
+  ? `הופעות קרובות וקודמות של ${name}.`
+  : `Upcoming and past concerts with ${name}, conductor.`;
+const eventLd = upcoming.map((e) => ({
+  '@context': 'https://schema.org', '@type': 'MusicEvent',
+  name: e.title_en, startDate: e.time ? `${e.date}T${e.time}` : e.date,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: e.venue_en || e.city_en || '', address: e.city_en || '' },
+  performer: { '@type': 'Person', name: settings.name_en },
+  ...(e.programme_en ? { description: e.programme_en } : {}),
+  ...(e.link ? { url: e.link } : {}),
+}));
+---
+<Base lang={lang} slug="schedule" title={s.nav.schedule} description={desc} jsonLd={eventLd}>
+  <header class="page-head dark">
+    <div class="wrap">
+      <p class="eyebrow">{name}</p>
+      <h1>{s.nav.schedule}</h1>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <h2>{s.upcoming}</h2>
+      <hr class="rule" />
+      <EventList events={upcoming} lang={lang} empty={s.noUpcoming} />
+    </div>
+  </section>
+  {past.length > 0 && (
+    <section class="section cream-2">
+      <div class="wrap">
+        <h2>{s.past}</h2>
+        <hr class="rule" />
+        <EventList events={past} lang={lang} empty={s.noPast} />
+      </div>
+    </section>
+  )}
+  <section class="section-tight dark award-strip">
+    <div class="wrap">
+      <p class="eyebrow">{s.contactCta}</p>
+      <a class="btn" href={url(lang, 'contact')}>{s.contactButton}</a>
+    </div>
+  </section>
+</Base>

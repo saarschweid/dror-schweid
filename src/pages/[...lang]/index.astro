@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import EventList from '../../components/EventList.astro';
+import { t, url, pick, type Lang } from '../../i18n';
+import { settings, photo, bio, featuredVideo, upcoming } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const s = t[lang];
+const name = pick(settings, 'name', lang);
+const b = bio(lang);
+const hero = photo(settings.hero_image)!;
+const portrait = photo(settings.portrait_image);
+const strip = ['conducting-strings.jpg', 'rehearsal-2.jpg', 'piano.jpg'].map(photo).filter(Boolean);
+---
+<Base lang={lang} slug="" description={b.frontmatter.summary} transparentHeader>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <Image src={hero} alt="" widths={[800, 1400, 2000, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="wrap hero-content">
+      <div class="hero-text">
+        <h1 id="hero-title">{name}</h1>
+        <p class="hero-tagline">{pick(settings, 'tagline', lang)}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href={url(lang, 'media')}>{s.watch}</a>
+          <a class="btn" href={url(lang, 'biography')}>{s.readBio}</a>
+        </div>
+        <p class="hero-award">
+          <strong>{pick(settings, 'highlight_title', lang)}</strong>
+          <span>{pick(settings, 'highlight_text', lang)}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-title">
+    <div class="wrap split">
+      {portrait && (
+        <div class="portrait frame reveal">
+          <Image src={portrait} alt={name} widths={[400, 700, 1000]} sizes="(max-width: 860px) 90vw, 40vw" />
+        </div>
+      )}
+      <div class="reveal">
+        <p class="eyebrow" id="about-title">{s.about}</p>
+        <hr class="rule" />
+        <p class="lead">{b.frontmatter.summary}</p>
+        <p class="muted">{pick(settings, 'roles', lang)}</p>
+        <p style="margin-top:2rem"><a class="text-link" href={url(lang, 'biography')}>{s.moreBio}</a></p>
+      </div>
+    </div>
+  </section>
+
+  {featuredVideo && (
+    <section class="section dark" aria-labelledby="video-title">
+      <div class="wrap reveal">
+        <p class="eyebrow" id="video-title">{s.featuredVideo}</p>
+        <VideoEmbed youtube={featuredVideo.youtube} title={pick(featuredVideo, 'title', lang)} lang={lang} />
+        <h2 style="font-size:1.8rem;margin-top:1.5rem">{pick(featuredVideo, 'title', lang)}</h2>
+        {pick(featuredVideo, 'details', lang) && <p class="muted">{pick(featuredVideo, 'details', lang)}</p>}
+      </div>
+    </section>
+  )}
+
+  <section class="section-tight" aria-label={s.photos}>
+    <div class="wrap photo-strip reveal">
+      {strip.map((p) => (
+        <a href={url(lang, 'media') + '#photos'} tabindex="-1" aria-hidden="true">
+          <Image src={p!} alt="" widths={[500, 900, 1300]} sizes="(max-width: 700px) 50vw, 40vw" loading="lazy" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="upcoming-title">
+    <div class="wrap reveal">
+      <p class="eyebrow" id="upcoming-title">{s.upcoming}</p>
+      <EventList events={upcoming.slice(0, 3)} lang={lang} empty={s.noUpcoming} />
+      <p style="margin-top:2.5rem"><a class="text-link" href={url(lang, 'schedule')}>{s.allDates}</a></p>
+    </div>
+  </section>
+
+  <section class="section dark award-strip" aria-labelledby="cta-title">
+    <div class="wrap narrow reveal">
+      <p class="eyebrow" id="cta-title">{s.contactCta}</p>
+      <p class="big">{name}</p>
+      <p style="margin-top:2rem"><a class="btn" href={url(lang, 'contact')}>{s.contactButton}</a></p>
+    </div>
+  </section>
+</Base>

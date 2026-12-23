@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, url } from '../i18n';
+---
+<Base lang="en" slug="404" title="Page not found" description="This page could not be found.">
+  <section class="section dark" style="min-height:60vh;display:flex;align-items:center">
+    <div class="wrap">
+      <h1>404</h1>
+      <p class="lead">{t.en.notFound}</p>
+      <p lang="he" dir="rtl" style="text-align:start" class="muted">{t.he.notFound}</p>
+      <p style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem">
+        <a class="btn" href={url('en')}>{t.en.backHome}</a>
+        <a class="btn" href={url('he')} lang="he">{t.he.backHome}</a>
+      </p>
+    </div>
+  </section>
+</Base>

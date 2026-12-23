@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, pick, type Lang } from '../../i18n';
+import { settings } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const s = t[lang];
+const name = pick(settings, 'name', lang);
+---
+<Base lang={lang} slug="accessibility" title={s.footer.accessibility} description={lang === 'he' ? `הצהרת הנגישות של האתר של ${name}.` : `Accessibility statement for ${name}'s website.`}>
+  <header class="page-head dark"><div class="wrap"><h1>{lang === 'he' ? 'הצהרת נגישות' : 'Accessibility statement'}</h1></div></header>
+  <section class="section">
+    <div class="wrap narrow prose">
+      {lang === 'en' ? (
+        <>
+          <p>This website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and the Israeli standard IS 5568.</p>
+          <h2>What we have done</h2>
+          <ul>
+            <li>The site works with a keyboard alone, and shows a clear focus outline.</li>
+            <li>Text and background colours meet AA contrast ratios.</li>
+            <li>Images have text descriptions; decorative images are hidden from screen readers.</li>
+            <li>Pages use headings, landmarks and a “skip to content” link.</li>
+            <li>The Hebrew version is laid out right-to-left and marked as Hebrew for screen readers.</li>
+            <li>Animations are switched off if your device asks for reduced motion.</li>
+            <li>Text can be enlarged up to 200% without losing content.</li>
+          </ul>
+          <h2>Known limitations</h2>
+          <p>Embedded YouTube videos are provided by YouTube, and their captions depend on the original upload.</p>
+          <h2>Feedback</h2>
+          <p>If you have trouble using any part of this site, please tell us through the <a href={url(lang, 'contact')}>contact page</a> and we will reply and fix it as soon as possible.</p>
+          <p class="muted">Statement updated: December 2026.</p>
+        </>
+      ) : (
+        <>
+          <p>האתר שואף לעמוד בהנחיות הנגישות WCAG 2.2 ברמה AA ובתקן הישראלי ת"י 5568.</p>
+          <h2>מה נעשה</h2>
+          <ul>
+            <li>ניתן לנווט באתר באמצעות מקלדת בלבד, עם סימון פוקוס ברור.</li>
+            <li>יחסי הניגודיות בין טקסט לרקע עומדים ברמה AA.</li>
+            <li>לתמונות יש תיאור טקסטואלי; תמונות עיצוביות מוסתרות מקוראי מסך.</li>
+            <li>העמודים בנויים עם כותרות, אזורי ניווט וקישור "דילוג לתוכן".</li>
+            <li>הגרסה העברית מוצגת מימין לשמאל ומסומנת כעברית עבור קוראי מסך.</li>
+            <li>אנימציות מבוטלות כאשר המכשיר מבקש תנועה מופחתת.</li>
+            <li>ניתן להגדיל את הטקסט עד 200% ללא אובדן תוכן.</li>
+          </ul>
+          <h2>מגבלות ידועות</h2>
+          <p>סרטוני YouTube מוטמעים מסופקים על ידי YouTube, והכתוביות בהם תלויות בהעלאה המקורית.</p>
+          <h2>פנייה בנושא נגישות</h2>
+          <p>נתקלתם בקושי? נשמח לשמוע דרך <a href={url(lang, 'contact')}>עמוד יצירת הקשר</a>, ונטפל בכך בהקדם.</p>
+          <p class="muted">עדכון ההצהרה: דצמבר 2026.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,15 @@
+{
+  "photos": [
+    { "image": "conducting-hero.jpg", "caption_en": "In concert", "caption_he": "בקונצרט" },
+    { "image": "conducting-strings.jpg", "caption_en": "In concert", "caption_he": "בקונצרט" },
+    { "image": "conducting-orchestra.jpg", "caption_en": "In concert", "caption_he": "בקונצרט" },
+    { "image": "conducting-hall.jpg", "caption_en": "In concert", "caption_he": "בקונצרט" },
+    { "image": "rehearsal-2.jpg", "caption_en": "In rehearsal", "caption_he": "בחזרה" },
+    { "image": "rehearsal-1.jpg", "caption_en": "In rehearsal", "caption_he": "בחזרה" },
+    { "image": "rehearsal-3.jpg", "caption_en": "In rehearsal", "caption_he": "בחזרה" },
+    { "image": "orchestra-rehearsal.jpg", "caption_en": "In rehearsal", "caption_he": "בחזרה" },
+    { "image": "rehearsal-soloist.jpg", "caption_en": "Rehearsal with soloist", "caption_he": "חזרה עם סולנית" },
+    { "image": "piano.jpg", "caption_en": "At the piano", "caption_he": "ליד הפסנתר" },
+    { "image": "portrait.jpg", "caption_en": "Portrait", "caption_he": "פורטרט" }
+  ]
+}

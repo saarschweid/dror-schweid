@@ -1,0 +1,56 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { gallery, photo } from '../lib/content';
+import { t, pick, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const items = await Promise.all(gallery.map(async (g) => {
+  const src = photo(g.image)!;
+  const large = await getImage({ src, width: 1800, format: 'webp' });
+  return { src, large: large.src, caption: pick(g, 'caption', lang) };
+}));
+---
+<div class="gallery">
+  {items.map((it, i) => (
+    <button type="button" data-index={i} data-large={it.large} data-caption={it.caption} aria-label={`${s.viewPhoto}: ${it.caption}`}>
+      <Image src={it.src} alt={it.caption} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" />
+    </button>
+  ))}
+</div>
+<dialog class="lightbox" aria-label={s.photos}>
+  <div class="lightbox-inner">
+    <figure style="margin:0;text-align:center">
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+  </div>
+  <button class="lb-btn lb-close" type="button" aria-label={s.close}>×</button>
+  <button class="lb-btn lb-prev" type="button" aria-label={s.prev}>‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label={s.next}>›</button>
+</dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.gallery button')];
+  let idx = 0;
+  const show = (i: number) => {
+    idx = (i + btns.length) % btns.length;
+    const b = btns[idx];
+    const img = dlg!.querySelector('img')!;
+    img.src = b.dataset.large!;
+    img.alt = b.dataset.caption || '';
+    dlg!.querySelector('figcaption')!.textContent = b.dataset.caption || '';
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => { show(i); dlg?.showModal(); }));
+  const rtl = document.documentElement.dir === 'rtl';
+  dlg?.querySelector('.lb-close')?.addEventListener('click', () => dlg.close());
+  dlg?.querySelector('.lb-prev')?.addEventListener('click', () => show(idx - 1));
+  dlg?.querySelector('.lb-next')?.addEventListener('click', () => show(idx + 1));
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).classList.contains('lightbox-inner')) dlg.close(); });
+  dlg?.addEventListener('close', () => btns[idx]?.focus());
+  document.addEventListener('keydown', (e) => {
+    if (!dlg?.open) return;
+    if (e.key === 'ArrowRight') show(idx + (rtl ? -1 : 1));
+    if (e.key === 'ArrowLeft') show(idx + (rtl ? 1 : -1));
+  });
+</script>

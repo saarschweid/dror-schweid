@@ -1,0 +1,30 @@
+---
+import { formatDate, type Event } from '../lib/content';
+import { t, pick, type Lang } from '../i18n';
+interface Props { events: Event[]; lang: Lang; empty: string }
+const { events, lang, empty } = Astro.props;
+const s = t[lang];
+---
+{events.length === 0 ? (
+  <p class="empty">{empty}</p>
+) : (
+  <ol class="events">
+    {events.map((e) => (
+      <li class="event">
+        <div class="event-date">
+          <time datetime={e.date}>{formatDate(e.date, lang)}</time>
+          {e.time && <small>{e.time}</small>}
+        </div>
+        <div>
+          {e.role && <span class="tag">{s.roles[e.role]}</span>}
+          <h3 style="margin-top:0.6rem">{pick(e, 'title', lang)}</h3>
+          {(pick(e, 'venue', lang) || pick(e, 'city', lang)) && (
+            <p class="muted">{[pick(e, 'venue', lang), pick(e, 'city', lang)].filter(Boolean).join(', ')}</p>
+          )}
+          {pick(e, 'programme', lang) && <p>{pick(e, 'programme', lang)}</p>}
+        </div>
+        {e.link && <a class="text-link" href={e.link} target="_blank" rel="noopener">{s.tickets}</a>}
+      </li>
+    ))}
+  </ol>
+)}

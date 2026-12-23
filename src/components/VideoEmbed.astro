@@ -1,0 +1,29 @@
+---
+// Click-to-load YouTube embed: no YouTube request or cookie until the visitor presses play
+// (privacy-friendly under GDPR, and much faster to load).
+import { Image } from 'astro:assets';
+import { youtubeId } from '../lib/content';
+interface Props { youtube: string; title: string; lang: 'en' | 'he' }
+const { youtube, title, lang } = Astro.props;
+const id = youtubeId(youtube);
+const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+<div class="video-embed" data-yt={id} data-title={title}>
+  <button type="button" aria-label={lang === 'he' ? `הפעלת הסרטון: ${title}` : `Play video: ${title}`}>
+    <Image src={thumb} alt="" width={480} height={360} loading="lazy" format="webp" />
+    <span class="play" aria-hidden="true"></span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.video-embed[data-yt]').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0`;
+      f.title = el.dataset.title || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+      f.focus();
+    }, { once: true });
+  });
+</script>

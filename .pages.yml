@@ -1,0 +1,131 @@
+# Admin panel configuration for Pages CMS (https://pagescms.org): free, no server.
+# Dror signs in at https://app.pagescms.org with GitHub, picks this repository,
+# and edits the content below in simple forms. Each save is a commit, and the
+# site rebuilds itself on GitHub Pages within about a minute.
+
+media:
+  input: src/assets/photos
+  output: src/assets/photos
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/content/settings.json
+    format: json
+    fields:
+      - { name: name_en, label: Name (English), type: string, required: true }
+      - { name: name_he, label: Name (Hebrew), type: string }
+      - { name: tagline_en, label: Title under the name (English), type: string, description: "Shown large on the home page, e.g. Conductor" }
+      - { name: tagline_he, label: Title under the name (Hebrew), type: string }
+      - { name: roles_en, label: All roles (English), type: string, description: "e.g. Conductor · Pianist · Singer" }
+      - { name: roles_he, label: All roles (Hebrew), type: string }
+      - { name: highlight_title_en, label: Highlight title (English), type: string, description: "e.g. First Prize" }
+      - { name: highlight_title_he, label: Highlight title (Hebrew), type: string }
+      - { name: highlight_text_en, label: Highlight details (English), type: string }
+      - { name: highlight_text_he, label: Highlight details (Hebrew), type: string }
+      - { name: hero_image, label: Home page photo, type: image }
+      - { name: portrait_image, label: Portrait photo, type: image }
+      - { name: email, label: Email (receives messages), type: string }
+      - { name: web3forms_access_key, label: Contact form key (Web3Forms), type: string, description: "From web3forms.com. Leave empty to open the visitor's email app instead." }
+      - { name: cv_file, label: CV file (PDF in the public folder), type: file, options: { input: public/files, output: files } }
+      - { name: youtube, label: YouTube channel URL, type: string }
+      - { name: instagram, label: Instagram URL, type: string }
+      - { name: facebook, label: Facebook URL, type: string }
+      - { name: soundcloud, label: SoundCloud URL, type: string }
+      - { name: spotify, label: Spotify URL, type: string }
+
+  - name: bio-en
+    label: Biography (English)
+    type: file
+    path: src/content/bio/en.md
+    fields:
+      - { name: summary, label: Short summary (one or two sentences, used on the home page and in Google), type: text }
+      - { name: body, label: Full biography, type: rich-text }
+
+  - name: bio-he
+    label: Biography (Hebrew)
+    type: file
+    path: src/content/bio/he.md
+    fields:
+      - { name: summary, label: תקציר קצר, type: text }
+      - { name: body, label: ביוגרפיה מלאה, type: rich-text }
+
+  - name: schedule
+    label: Schedule (concerts)
+    type: file
+    path: src/content/schedule.json
+    format: json
+    fields:
+      - name: events
+        label: Concerts
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: date, required: true }
+          - { name: time, label: Time (e.g. 20:00), type: string }
+          - { name: title_en, label: Title (English), type: string, required: true }
+          - { name: title_he, label: Title (Hebrew), type: string }
+          - { name: role, label: Role, type: select, options: { values: [conductor, piano, voice, director] } }
+          - { name: venue_en, label: Venue (English), type: string }
+          - { name: venue_he, label: Venue (Hebrew), type: string }
+          - { name: city_en, label: City (English), type: string }
+          - { name: city_he, label: City (Hebrew), type: string }
+          - { name: programme_en, label: Programme (English), type: text }
+          - { name: programme_he, label: Programme (Hebrew), type: text }
+          - { name: link, label: Tickets / details link, type: string }
+
+  - name: videos
+    label: Videos
+    type: file
+    path: src/content/videos.json
+    format: json
+    fields:
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - { name: youtube, label: YouTube link, type: string, required: true }
+          - { name: title_en, label: Title (English), type: string, required: true }
+          - { name: title_he, label: Title (Hebrew), type: string }
+          - { name: details_en, label: Details (English), type: string, description: "Orchestra, venue, year" }
+          - { name: details_he, label: Details (Hebrew), type: string }
+          - { name: category, label: Category, type: select, options: { values: [conducting, piano, voice] } }
+          - { name: featured, label: Show on home page, type: boolean }
+
+  - name: projects
+    label: Projects
+    type: file
+    path: src/content/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: name_en, label: Name (English), type: string, required: true }
+          - { name: name_he, label: Name (Hebrew), type: string }
+          - { name: role_en, label: Dror's role (English), type: string, description: "e.g. Music Director" }
+          - { name: role_he, label: Dror's role (Hebrew), type: string }
+          - { name: description_en, label: Description (English), type: text }
+          - { name: description_he, label: Description (Hebrew), type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: link, label: Website link, type: string }
+
+  - name: gallery
+    label: Photo gallery
+    type: file
+    path: src/content/gallery.json
+    format: json
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: caption_en, label: Caption (English), type: string }
+          - { name: caption_he, label: Caption (Hebrew), type: string }
