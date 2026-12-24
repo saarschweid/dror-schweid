@@ -1,3 +1,17 @@
 {
-  "events": []
+  "events": [
+    {
+      "date": "2027-01-21",
+      "time": "20:00",
+      "title_en": "The Jerusalem Woodwind Orchestra Winter Concert ",
+      "title_he": "תזמורת כלי הנשיפה ירושלים - קונצרט חורף ",
+      "role": "conductor",
+      "venue_en": "Gerard Behar Center",
+      "venue_he": "כז׳ראר בכר",
+      "city_en": "Jerusalem ",
+      "city_he": "ירושלים ",
+      "programme_en": "Latin program",
+      "programme_he": "תכנית לטינית "
+    }
+  ]
 }
