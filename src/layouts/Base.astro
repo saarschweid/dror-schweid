@@ -7,6 +7,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { t, url, pick, type Lang } from '../i18n';
 import { settings, photo } from '../lib/content';
+import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props {
   lang: Lang;
@@ -30,15 +31,13 @@ const ogImg = photo(image || settings.hero_image);
 const og = ogImg ? await getImage({ src: ogImg, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
 const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
 const otherLang: Lang = lang === 'en' ? 'he' : 'en';
-const nav = (['biography', 'media', 'schedule', 'projects', 'contact'] as const).map((k) => ({
+const nav = (['biography', 'media', 'schedule', 'arrangements', 'contact'] as const).map((k) => ({
   key: k, label: s.nav[k], href: url(lang, k),
 }));
 const current = slug.split('/')[0];
 const year = new Date().getFullYear();
-const socials = [
-  ['YouTube', settings.youtube], ['Instagram', settings.instagram], ['Facebook', settings.facebook],
-  ['SoundCloud', settings.soundcloud], ['Spotify', settings.spotify],
-].filter(([, href]) => href);
+const cfg = settings as Record<string, string>;
+const socials = [cfg.youtube, cfg.instagram, cfg.facebook, cfg.soundcloud, cfg.spotify].filter(Boolean);
 
 const person = {
   '@context': 'https://schema.org',
@@ -47,12 +46,12 @@ const person = {
   name: settings.name_en,
   alternateName: settings.name_he,
   url: new URL(url('en'), Astro.site).href,
-  jobTitle: ['Conductor', 'Pianist', 'Singer'],
+  jobTitle: settings.roles_en.split(/\s*[·|,]\s*/).filter(Boolean),
   description: settings.highlight_title_en + ', ' + settings.highlight_text_en,
   award: `${settings.highlight_title_en}, ${settings.highlight_text_en}`,
   image: ogUrl,
   nationality: { '@type': 'Country', name: 'Israel' },
-  sameAs: socials.map(([, h]) => h),
+  sameAs: socials,
 };
 const website = {
   '@context': 'https://schema.org',
@@ -127,11 +126,7 @@ const ld = [person, website, ...jsonLd];
           <p class="footer-name">{name}</p>
           <p class="footer-roles">{pick(settings, 'roles', lang)}</p>
         </div>
-        {socials.length > 0 && (
-          <ul class="socials">
-            {socials.map(([label, href]) => <li><a href={href} rel="me noopener" target="_blank">{label}</a></li>)}
-          </ul>
-        )}
+        <SocialLinks />
         <ul class="footer-links">
           <li><a href={url(lang, 'contact')}>{s.nav.contact}</a></li>
           <li><a href={url(lang, 'privacy')}>{s.footer.privacy}</a></li>

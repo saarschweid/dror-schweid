@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 import settings from '../content/settings.json';
 import videosFile from '../content/videos.json';
 import scheduleFile from '../content/schedule.json';
-import projectsFile from '../content/projects.json';
+import arrangementsFile from '../content/arrangements.json';
 import galleryFile from '../content/gallery.json';
 import type { Lang } from '../i18n';
 
@@ -42,16 +42,15 @@ export type Event = {
   role?: 'conductor' | 'piano' | 'voice' | 'director';
   link?: string;
 };
-export type Project = {
-  name_en: string; name_he?: string;
-  role_en?: string; role_he?: string;
-  description_en?: string; description_he?: string;
-  image?: string; link?: string;
+export type Arrangement = {
+  youtube: string;
+  title_en: string; title_he?: string;
+  details_en?: string; details_he?: string;
 };
 export type GalleryPhoto = { image: string; caption_en?: string; caption_he?: string };
 
 export const videos: Video[] = (videosFile.videos as Video[]).filter((v) => v?.youtube);
-export const projects: Project[] = (projectsFile.projects as Project[]).filter((p) => p?.name_en);
+export const arrangements: Arrangement[] = (arrangementsFile.arrangements as Arrangement[]).filter((a) => a?.youtube && a?.title_en);
 export const gallery: GalleryPhoto[] = (galleryFile.photos as GalleryPhoto[]).filter((p) => photo(p.image));
 
 export function youtubeId(input: string): string {

@@ -9,7 +9,7 @@ The website of Dror Schweid, conductor, pianist and singer, in English and Hebre
 
 1. Go to **https://app.pagescms.org** and sign in with the email address the invitation was sent to.
 2. Open the `dror-schweid` project.
-3. Choose what to edit from the menu: Site settings, Biography, Schedule, Videos, Projects or Photo gallery.
+3. Choose what to edit from the menu: Site settings, Biography, Schedule, Videos, Arrangements or Photo gallery.
 4. Press **Save**. The live site updates in about a minute.
 
 Every field has an English and a Hebrew version. If a Hebrew field is left empty, the English text is shown.

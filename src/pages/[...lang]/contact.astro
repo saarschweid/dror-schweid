@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
 import { t, url, pick, type Lang } from '../../i18n';
 import { settings, photo } from '../../lib/content';
 import { langPaths } from '../../lib/paths';
@@ -35,6 +36,7 @@ const cv = settings.cv_file ? `${import.meta.env.BASE_URL}${settings.cv_file.rep
           <p class="muted" style="margin-bottom:0.3rem">{f.fallback}</p>
           <p><a href="#" data-u={rev(user)} data-d={rev(domain)} class="js-email">{lang === 'he' ? 'אימייל' : 'Email'}</a></p>
           {cv && <p><a class="text-link" href={cv} download>{s.downloadCv}</a></p>}
+          <SocialLinks labels class="social-block" />
         </div>
       </aside>
 

@@ -21,7 +21,7 @@ const s = t[lang];
           {(pick(e, 'venue', lang) || pick(e, 'city', lang)) && (
             <p class="muted">{[pick(e, 'venue', lang), pick(e, 'city', lang)].filter(Boolean).join(', ')}</p>
           )}
-          {pick(e, 'programme', lang) && <p>{pick(e, 'programme', lang)}</p>}
+          {pick(e, 'programme', lang) && <p class="programme">{pick(e, 'programme', lang).trim()}</p>}
         </div>
         {e.link && <a class="text-link" href={e.link} target="_blank" rel="noopener">{s.tickets}</a>}
       </li>

@@ -102,25 +102,22 @@ content:
           - { name: category, label: Category, type: select, options: { values: [conducting, piano, voice] } }
           - { name: featured, label: Show on home page, type: boolean }
 
-  - name: projects
-    label: Projects
+  - name: arrangements
+    label: Arrangements
     type: file
-    path: src/content/projects.json
+    path: src/content/arrangements.json
     format: json
     fields:
-      - name: projects
-        label: Projects
+      - name: arrangements
+        label: Arrangements
         type: object
         list: true
         fields:
-          - { name: name_en, label: Name (English), type: string, required: true }
-          - { name: name_he, label: Name (Hebrew), type: string }
-          - { name: role_en, label: Dror's role (English), type: string, description: "e.g. Music Director" }
-          - { name: role_he, label: Dror's role (Hebrew), type: string }
-          - { name: description_en, label: Description (English), type: text }
-          - { name: description_he, label: Description (Hebrew), type: text }
-          - { name: image, label: Photo, type: image }
-          - { name: link, label: Website link, type: string }
+          - { name: youtube, label: YouTube link, type: string, required: true }
+          - { name: title_en, label: Title (English), type: string, required: true }
+          - { name: title_he, label: Title (Hebrew), type: string }
+          - { name: details_en, label: Scoring (English), type: string, description: "e.g. Arranged for wind orchestra" }
+          - { name: details_he, label: Scoring (Hebrew), type: string, description: "למשל: עיבוד לתזמורת כלי נשיפה" }
 
   - name: gallery
     label: Photo gallery

@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import { t, url, pick, type Lang } from '../../i18n';
+import { settings, arrangements, youtubeId } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const s = t[lang];
+const name = pick(settings, 'name', lang);
+const desc = lang === 'he'
+  ? `${s.arrangementsIntro} ${name}.`
+  : `Arrangements by ${name} for orchestra, wind orchestra, brass ensemble and choir.`;
+const ld = arrangements.map((a) => ({
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: `${a.title_en}${a.details_en ? ` (${a.details_en})` : ''}, arranged by ${settings.name_en}`,
+  description: `${a.title_en}. ${a.details_en || ''}. Arrangement by ${settings.name_en}.`,
+  embedUrl: `https://www.youtube.com/embed/${youtubeId(a.youtube)}`,
+  thumbnailUrl: `https://i.ytimg.com/vi/${youtubeId(a.youtube)}/hqdefault.jpg`,
+  creator: { '@type': 'Person', name: settings.name_en },
+}));
+---
+<Base lang={lang} slug="arrangements" title={s.nav.arrangements} description={desc} jsonLd={ld}>
+  <header class="page-head dark">
+    <div class="wrap">
+      <p class="eyebrow">{name}</p>
+      <h1>{s.nav.arrangements}</h1>
+      <p class="lead">{s.arrangementsIntro}</p>
+    </div>
+  </header>
+  <section class="section dark ink-2">
+    <div class="wrap">
+      {arrangements.length === 0 ? <p class="empty">{s.noArrangements}</p> : (
+        <div class="video-grid">
+          {arrangements.map((a) => (
+            <article class="video-card">
+              <VideoEmbed youtube={a.youtube} title={pick(a, 'title', lang)} lang={lang} />
+              <h3>{pick(a, 'title', lang)}</h3>
+              {pick(a, 'details', lang) && <p class="muted">{pick(a, 'details', lang)}</p>}
+            </article>
+          ))}
+        </div>
+      )}
+      {settings.youtube && (
+        <p style="margin-top:3.5rem"><a class="btn" href={settings.youtube} target="_blank" rel="noopener">{s.moreOnYoutube}</a></p>
+      )}
+    </div>
+  </section>
+  <section class="section-tight award-strip">
+    <div class="wrap">
+      <p class="eyebrow">{s.contactCta}</p>
+      <a class="btn" href={url(lang, 'contact')}>{s.contactButton}</a>
+    </div>
+  </section>
+</Base>

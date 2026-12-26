@@ -45,6 +45,9 @@ const videoLd = videos.map((v) => ({
           ))}
         </div>
       )}
+      {settings.youtube && (
+        <p style="margin-top:3.5rem"><a class="btn" href={settings.youtube} target="_blank" rel="noopener">{s.moreOnYoutube}</a></p>
+      )}
     </div>
   </section>
 

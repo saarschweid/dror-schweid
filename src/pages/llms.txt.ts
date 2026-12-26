@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { settings, bio, videos, upcoming, projects } from '../lib/content';
+import { settings, bio, videos, upcoming, arrangements } from '../lib/content';
 import { url } from '../i18n';
 
 // A plain-text summary for AI assistants and answer engines (llmstxt.org convention).
@@ -23,7 +23,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Biography](${abs(url('en', 'biography'))})`,
     `- [Media: videos and photos](${abs(url('en', 'media'))})`,
     `- [Schedule](${abs(url('en', 'schedule'))})`,
-    `- [Projects](${abs(url('en', 'projects'))})`,
+    `- [Arrangements](${abs(url('en', 'arrangements'))}): his arrangements for orchestra, wind orchestra, brass ensemble and choir`,
     `- [Contact](${abs(url('en', 'contact'))}): contact form for engagements, collaborations and press`,
     `- [Hebrew version](${abs(url('he'))})`,
   ];
@@ -31,9 +31,9 @@ export const GET: APIRoute = ({ site }) => {
     lines.push('', '## Upcoming concerts', '');
     upcoming.forEach((e) => lines.push(`- ${e.date}: ${e.title_en}${e.venue_en ? `, ${e.venue_en}` : ''}${e.city_en ? `, ${e.city_en}` : ''}`));
   }
-  if (projects.length) {
-    lines.push('', '## Projects', '');
-    projects.forEach((p) => lines.push(`- ${p.name_en}${p.role_en ? ` (${p.role_en})` : ''}`));
+  if (arrangements.length) {
+    lines.push('', '## Arrangements', '');
+    arrangements.forEach((a) => lines.push(`- ${a.title_en}${a.details_en ? ` (${a.details_en})` : ''}: ${a.youtube}`));
   }
   if (videos.length) {
     lines.push('', '## Videos', '');
